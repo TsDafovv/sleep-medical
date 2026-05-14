@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep as Medicine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --deep: #0d1428;
+    --midnight: #111827;
+    --indigo: #1e2d5a;
+    --blue: #2563eb;
+    --accent: #7c9ef5;
+    --lavender: #a5b4fc;
+    --gold: #f0c060;
+    --soft: #e2e8f8;
+    --muted: #8899bb;
+    --white: #f0f4ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* STARS BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(165,180,252,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(165,180,252,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 8%, rgba(240,192,96,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 55%, rgba(165,180,252,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 20%, rgba(165,180,252,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 70%, rgba(240,192,96,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 35%, rgba(165,180,252,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 80%, rgba(165,180,252,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, rgba(165,180,252,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 55% 75%, rgba(240,192,96,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 88%, rgba(165,180,252,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 55%, rgba(165,180,252,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 45%, rgba(165,180,252,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 25%, rgba(165,180,252,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 95% 10%, rgba(240,192,96,0.5) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10%;
+    z-index: 1;
+    border-bottom: 1px solid rgba(165,180,252,0.08);
+  }
+
+  /* HERO */
+  .hero {
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(30,45,90,0.8) 0%, transparent 70%);
+  }
+
+  .moon {
+    font-size: 6rem;
+    margin-bottom: 2rem;
+    display: block;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(240,192,96,0.4));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--lavender);
+  }
+
+  .hero .subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+    margin: 1.5rem auto 3rem;
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .pill {
+    background: rgba(124,158,245,0.12);
+    border: 1px solid rgba(124,158,245,0.25);
+    color: var(--lavender);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* SECTION HEADERS */
+  .section-num {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  h2 span {
+    color: var(--lavender);
+    font-style: italic;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--soft);
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* STAT CARDS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(165,180,252,0.15);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(165,180,252,0.4);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* PHASE BLOCKS */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .phase {
+    background: linear-gradient(135deg, rgba(30,45,90,0.6) 0%, rgba(10,14,26,0.8) 100%);
+    border: 1px solid rgba(124,158,245,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--lavender));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .phase-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .phase h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--lavender);
+  }
+  .phase p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+
+  /* DISEASE SECTION */
+  .diseases {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .disease-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding: 2rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 20px;
+    border-left: 3px solid var(--accent);
+    transition: background 0.3s;
+  }
+
+  .disease-row:hover { background: rgba(124,158,245,0.06); }
+
+  .disease-icon { font-size: 2.5rem; padding-top: 0.2rem; }
+  .disease-row h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .disease-row p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+  .disease-row .fact {
+    display: inline-block;
+    margin-top: 0.75rem;
+    background: rgba(240,192,96,0.1);
+    border: 1px solid rgba(240,192,96,0.3);
+    color: var(--gold);
+    padding: 0.3rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+
+  /* CULTURE SECTION */
+  .quote-block {
+    border-left: 3px solid var(--lavender);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: rgba(165,180,252,0.05);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--lavender);
+    line-height: 1.6;
+  }
+
+  .culture-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .culture-point {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .culture-point .icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+  .culture-point h4 { font-size: 1rem; color: var(--soft); margin-bottom: 0.5rem; font-weight: 500; }
+  .culture-point p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONSEQUENCES */
+  .danger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .danger-card {
+    background: rgba(220,38,38,0.07);
+    border: 1px solid rgba(220,38,38,0.2);
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .danger-card .d-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .danger-card h4 { font-size: 0.95rem; color: #fca5a5; margin-bottom: 0.4rem; }
+  .danger-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONCLUSION */
+  .conclusion {
+    text-align: center;
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(30,45,90,0.7) 0%, transparent 70%);
+  }
+
+  .conclusion h2 { max-width: 700px; margin: 0 auto 1.5rem; }
+  .conclusion .lead { margin: 0 auto 3rem; text-align: center; }
+
+  .takeaways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    text-align: left;
+  }
+
+  .takeaway {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: rgba(124,158,245,0.07);
+    border-radius: 12px;
+    border: 1px solid rgba(124,158,245,0.15);
+  }
+
+  .takeaway .t-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--lavender);
+    line-height: 1;
+    min-width: 2rem;
+  }
+
+  .takeaway p { font-size: 0.9rem; color: var(--soft); line-height: 1.6; }
+
+  .final-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--gold);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  /* NAV DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(165,180,252,0.3);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    padding: 0;
+  }
+
+  .nav-dot.active, .nav-dot:hover {
+    background: var(--lavender);
+    transform: scale(1.4);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 60px 6%; }
+    .nav-dots { display: none; }
+    .disease-row { grid-template-columns: 1fr; }
+    .disease-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-label="Navigation">
+  <button class="nav-dot active" onclick="scrollToSection(0)" title="Intro"></button>
+  <button class="nav-dot" onclick="scrollToSection(1)" title="Physiology"></button>
+  <button class="nav-dot" onclick="scrollToSection(2)" title="Diseases"></button>
+  <button class="nav-dot" onclick="scrollToSection(3)" title="Medical Culture"></button>
+  <button class="nav-dot" onclick="scrollToSection(4)" title="Consequences"></button>
+  <button class="nav-dot" onclick="scrollToSection(5)" title="Conclusion"></button>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero" id="s0">
+  <span class="moon">🌙</span>
+  <div class="pill-row">
+    <span class="pill">Medicine</span>
+    <span class="pill">Neurology</span>
+    <span class="pill">Prevention</span>
+  </div>
+  <h1>Sleep as<br><em>Medicine</em></h1>
+  <p class="subtitle">How chronic sleep deprivation destroys the body — and why medicine still ignores it</p>
+  <p class="scroll-hint">↓ scroll down</p>
+</section>
+
+<!-- 2. PHYSIOLOGY -->
+<section id="s1">
+  <div class="fade-up">
+    <p class="section-num">01 — Physiology</p>
+    <h2>What happens while we <span>sleep?</span></h2>
+    <p class="lead">Sleep is not a passive state. It is an active biological process — without which survival is literally impossible.</p>
+  </div>
+
+  <div class="phases fade-up">
+    <div class="phase">
+      <span class="phase-icon">🌊</span>
+      <h3>NREM — Slow-Wave Sleep</h3>
+      <p>The body regenerates. Growth hormone peaks. The immune system strengthens. Memory consolidates factual information.</p>
+    </div>
+    <div class="phase">
+      <span class="phase-icon">🎬</span>
+      <h3>REM — Rapid Eye Movement</h3>
+      <p>The brain processes emotions and experiences. Synaptic connections are reorganized. Creative thinking and problem-solving depend on this phase.</p>
+    </div>
+    <div class="phase">
+      <span class="phase-icon">🧹</span>
+      <h3>Glymphatic System</h3>
+      <p>During sleep the brain shrinks by 60%, allowing cerebrospinal fluid to flush out toxins — including amyloid-beta and tau protein.</p>
+    </div>
+    <div class="phase">
+      <span class="phase-icon">⚖️</span>
+      <h3>Hormonal Balance</h3>
+      <p>Melatonin regulates rhythm. Cortisol drops. Ghrelin and leptin balance appetite. Just 2 nights of poor sleep impair insulin sensitivity.</p>
+    </div>
+  </div>
+
+  <div class="stats-grid fade-up" style="margin-top: 2.5rem;">
+    <div class="stat-card">
+      <div class="stat-num">7–9</div>
+      <div class="stat-label">recommended hours of sleep for adults</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">sleep phases for optimal rest</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">90 min</div>
+      <div class="stat-label">duration of one sleep cycle</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">11 days</div>
+      <div class="stat-label">maximum record without sleep — death follows</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DISEASES -->
+<section id="s2">
+  <div class="fade-up">
+    <p class="section-num">02 — Pathology</p>
+    <h2>When sleep is <span>missing</span></h2>
+    <p class="lead">Chronic sleep deprivation (under 6 hours) is an independent risk factor for four of the leading causes of death worldwide.</p>
+  </div>
+
+  <div class="diseases fade-up">
+    <div class="disease-row">
+      <div class="disease-icon">🩸</div>
+      <div>
+        <h3>Type 2 Diabetes</h3>
+        <p>Just 6 nights of 4-hour sleep reduces insulin sensitivity by 30% — an effect comparable to the onset of diabetes. Cortisol rises, glucose is regulated poorly, and sugar cravings increase.</p>
+        <span class="fact">↑ 48% higher risk with under 5 hours of sleep</span>
+      </div>
+    </div>
+
+    <div class="disease-row">
+      <div class="disease-icon">❤️</div>
+      <div>
+        <h3>Cardiovascular Disease</h3>
+        <p>Sleep deprivation raises blood pressure, CRP levels (inflammation marker), and activates the sympathetic nervous system. Result: hypertension, arrhythmias, heart attack.</p>
+        <span class="fact">↑ 45% higher risk of coronary artery disease</span>
+      </div>
+    </div>
+
+    <div class="disease-row">
+      <div class="disease-icon">🧠</div>
+      <div>
+        <h3>Dementia & Alzheimer's</h3>
+        <p>With disrupted sleep, the glymphatic system fails to clear amyloid-beta. Accumulation begins decades before symptoms appear. Chronic sleep deprivation is linked to a 30% higher dementia risk.</p>
+        <span class="fact">Even 1 sleepless night → measurable ↑ amyloid</span>
+      </div>
+    </div>
+
+    <div class="disease-row">
+      <div class="disease-icon">🛡️</div>
+      <div>
+        <h3>Immune Dysfunction</h3>
+        <p>People sleeping under 7 hours are 3× more likely to get sick when exposed to rhinovirus. NK cells (natural killers) drop by up to 70% after a single 4-hour night.</p>
+        <span class="fact">NK cells ↓ 70% after 1 night × 4 hours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MEDICAL CULTURE -->
+<section id="s3">
+  <div class="fade-up">
+    <p class="section-num">03 — The Paradox</p>
+    <h2>Why does medicine <span>ignore</span> sleep?</h2>
+    <p class="lead">The specialists who should be treating the consequences of sleep deprivation are themselves suffering from it — and consider it normal.</p>
+  </div>
+
+  <div class="quote-block fade-up">
+    <blockquote>
+      "I only sleep 5 hours. If you can't do the same, maybe you're not cut out for medicine."
+    </blockquote>
+    <p style="margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem;">— An unspoken norm in many residency programs</p>
+  </div>
+
+  <div class="culture-points fade-up">
+    <div class="culture-point">
+      <span class="icon">🏥</span>
+      <h4>24-Hour Shifts</h4>
+      <p>Residents work shifts up to 36 hours. Cognitive impairment after 24 hours awake is equivalent to a blood alcohol level of 0.10%.</p>
+    </div>
+    <div class="culture-point">
+      <span class="icon">🏆</span>
+      <h4>"Badge of Honor"</h4>
+      <p>Little sleep = great dedication. This toxic mythology is deeply embedded in medical identity and culture.</p>
+    </div>
+    <div class="culture-point">
+      <span class="icon">📚</span>
+      <h4>Medical Education</h4>
+      <p>In most medical curricula, sleep medicine occupies under 2 hours of total training — despite its enormous clinical impact.</p>
+    </div>
+    <div class="culture-point">
+      <span class="icon">💊</span>
+      <h4>Quick Fix Culture</h4>
+      <p>It's easier to prescribe an antihypertensive than to spend 30 minutes discussing sleep hygiene. The system is treatment-oriented, not prevention-oriented.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CONSEQUENCES -->
+<section id="s4">
+  <div class="fade-up">
+    <p class="section-num">04 — Clinical Data</p>
+    <h2>A tired doctor is a <span>dangerous</span> doctor</h2>
+    <p class="lead">Sleep deprivation among medical staff is not just a personal problem — it is a systemic risk to patient safety.</p>
+  </div>
+
+  <div class="danger-grid fade-up">
+    <div class="danger-card">
+      <span class="d-icon">⚠️</span>
+      <h4>Medical Errors</h4>
+      <p>Residents after a 24-hour shift make 36% more serious diagnostic errors</p>
+    </div>
+    <div class="danger-card">
+      <span class="d-icon">🔪</span>
+      <h4>Surgical Incidents</h4>
+      <p>Surgeons after a night shift have 170% more complications in afternoon operations</p>
+    </div>
+    <div class="danger-card">
+      <span class="d-icon">😔</span>
+      <h4>Burnout</h4>
+      <p>50%+ of residents meet the criteria for burnout — chronic sleep deprivation is the leading factor</p>
+    </div>
+    <div class="danger-card">
+      <span class="d-icon">🚗</span>
+      <h4>Post-Shift Accidents</h4>
+      <p>Doctors after a night shift have a 168% higher risk of a motor vehicle accident</p>
+    </div>
+  </div>
+
+  <div class="fade-up" style="margin-top: 3rem; padding: 2.5rem; background: rgba(124,158,245,0.06); border-radius: 20px; border: 1px solid rgba(124,158,245,0.2);">
+    <p style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--lavender); font-style: italic; line-height: 1.6;">
+      "A rested resident = a safer patient.<br>This is not weakness. This is physiology."
+    </p>
+  </div>
+</section>
+
+<!-- 6. CONCLUSION -->
+<section class="conclusion" id="s5">
+  <div class="fade-up">
+    <p class="section-num">05 — Conclusion</p>
+    <h2>Sleep is not a <span>luxury</span></h2>
+    <p class="lead">It is a biological necessity, preventive medicine, and perhaps the cheapest drug we have.</p>
+  </div>
+
+  <div class="takeaways fade-up">
+    <div class="takeaway">
+      <span class="t-num">1</span>
+      <p>Sleep actively heals — glymphatic clearance, immune regeneration, hormonal balance</p>
+    </div>
+    <div class="takeaway">
+      <span class="t-num">2</span>
+      <p>Chronic sleep deprivation is a risk factor for diabetes, cardiovascular disease and dementia</p>
+    </div>
+    <div class="takeaway">
+      <span class="t-num">3</span>
+      <p>Medical culture systematically devalues sleep — with real consequences</p>
+    </div>
+    <div class="takeaway">
+      <span class="t-num">4</span>
+      <p>Sleep medicine must be fully integrated into medical education</p>
+    </div>
+  </div>
+
+  <p class="final-line fade-up">
+    "Prescribe sleep before pills.<br>It has zero side effects."
+  </p>
+</section>
+
+<script>
+  // Scroll to section
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function scrollToSection(i) {
+    sections[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Active dot on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(sections).indexOf(entry.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Fade-up animations
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+</script>
+</body>
+</html>
